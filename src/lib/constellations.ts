@@ -22,6 +22,7 @@ export const series: Record<string, { v: number[] | [number, number][]; from: st
   playscan: { v: ps.map((s) => Math.max(...s)), from: 'model confidence over the 16 frames of a demo play' },
   'journal-to-data': { v: weeks.map((w) => w.mood_1_10 ?? 7.5).filter((_, i) => i % 2 === 0), from: 'weekly mood, every other week' },
   'tennis-scouting': { v: returns.slice(0, 9).map((r) => [Number(r.Bounce_x), Number(r.Bounce_y)] as [number, number]), from: 'where 9 real returns bounced' },
+  'amazon-household-size': { v: [1.08035, 1.04173, 1.02857, 1.00719, 1.0043, 1.00214], from: 'private leaderboard RMSE of 6 Kaggle submissions, first to last' },
   'house-prices': { v: ladder.map((l) => l.adjr2), from: 'adjusted R² of the 3 candidate models' },
   'adhd-diagnosis': { v: adhd.map((a) => a.severe.p), from: 'severe ADHD share by household income' },
   souschef: { v: [1, 1.4, 1.1], from: 'no data: three stars' },
