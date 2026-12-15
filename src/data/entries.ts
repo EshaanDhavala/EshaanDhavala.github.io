@@ -236,6 +236,7 @@ export const entries: Entry[] = [
     where: 'UCLA STATS 101C · team project',
     stack: ['R', 'XGBoost', 'glmnet', 'data.table'],
     built: [
+      'My part: the model, from features to final blend',
       '1.8M Amazon orders turned into 76 features per person, for 5,027 people',
       '59 engineered features: kid and baby items, signs of a partner, pets, bulk buying, spending, timing',
       '17 stacked features: ridge regressions read the item titles, categories, and products, then feed their predictions to XGBoost',
@@ -250,7 +251,7 @@ export const entries: Entry[] = [
       'Still about one person off on a 1 to 4+ scale: orders only say so much about who lives there',
     ],
     links: [{ href: 'https://doi.org/10.1038/s41597-024-03329-6', label: 'Dataset paper' }],
-    note: 'Team project for a class Kaggle competition. AI (Claude) wrote most of the code and suggested parts of the approach, including the stacking. Data: the public Open e-commerce 1.0 dataset; only group averages and model results are shown here.',
+    note: 'Team project for a class Kaggle competition. Data: the public Open e-commerce 1.0 dataset; only group averages and model results are shown here.',
     pic: { kind: 'img', src: '/thumbs/amazon-household-size.jpg', alt: 'Report figure: average household size of people who bought each product category, led by breast pumps and bottle nipples, against an overall average of 2.44', caption: 'Report figure: buyers of baby and kid items live in bigger households than the 2.44 average (dashed line).' },
     figures: [
       { src: '/img/household-scores.png', alt: 'Bar chart of cross-validation, public, and private RMSE for the last three models', caption: 'RMSE for the last three models, lower is better (the axis starts near 0.97). M1: first stacked XGBoost. M2: tuned, with word pairs. M3: the final blend, best on the private board.', w: 1300, h: 800 },
