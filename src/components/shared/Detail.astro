@@ -9,6 +9,7 @@ import TennisDemo from '../demos/TennisDemo.astro';
 import AdhdDemo from '../demos/AdhdDemo.astro';
 import HouseDemo from '../demos/HouseDemo.astro';
 import AssistantDemo from '../demos/AssistantDemo.astro';
+import SameSkyDemo from '../demos/SameSkyDemo.astro';
 import { asset } from '../../lib/asset';
 interface Props { e: Entry; headingLevel?: 2 | 3 }
 const { e, headingLevel = 3 } = Astro.props;
@@ -17,6 +18,7 @@ const H = `h${headingLevel}`;
 const DEMOS: Record<string, any> = {
   playscan: PlayScanDemo, 'journal-to-data': JournalDemo, 'tennis-scouting': TennisDemo,
   'adhd-diagnosis': AdhdDemo, 'house-prices': HouseDemo, 'ucla-football-ai-assistant': AssistantDemo,
+  'same-sky': SameSkyDemo,
 };
 const Demo = DEMOS[e.slug];
 const chartLabel: Record<string, string> = {

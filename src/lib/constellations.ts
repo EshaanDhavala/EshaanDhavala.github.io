@@ -11,6 +11,7 @@ const qb = readFileSync(pub('data/qb_clutch_ratings.csv'), 'utf8').trim().split(
 const returns: { Bounce_x: string; Bounce_y: string }[] = json('data/returns.json');
 const adhd: { severe: { p: number } }[] = json('data/adhd-diagnosis/adhd.json').severity.income;
 const ladder: { adjr2: number }[] = json('data/house-prices/model.json').ladder;
+const sky: number[][] = json('data/same-sky/skies.json')[0].v[0];
 const ps = json('data/playscan/demo.json').plays[0].steps as number[][];
 
 /** what each constellation is drawn from (also listed in the footer) */
@@ -18,6 +19,7 @@ export const series: Record<string, { v: number[] | [number, number][]; from: st
   'ucla-football-ai-assistant': { v: [7, 17, 32, 60], from: '7 data feeds, 17 tools, 32 eval questions, 60+ metrics' },
   'nfl-overtime-4th-down': { v: fg.filter((_, i) => i % 6 === 0), from: 'field-goal make probability from 18 to 66 yards' },
   'qb-clutch-optimality': { v: [...qb].sort((a, b) => b - a), from: 'clutch ratings of all 15 QBs, best to worst' },
+  'same-sky': { v: sky.map((s) => [s[1], s[2]] as [number, number]), from: 'the 7 stars one player sees in the first sky' },
   'usaa-closure-reasons': { v: [72, 28, 66], from: '72% logged as “no longer needed”; capture 28% → 66%' },
   playscan: { v: ps.map((s) => Math.max(...s)), from: 'model confidence over the 16 frames of a demo play' },
   'journal-to-data': { v: weeks.map((w) => w.mood_1_10 ?? 7.5).filter((_, i) => i % 2 === 0), from: 'weekly mood, every other week' },

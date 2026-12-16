@@ -1,0 +1,215 @@
+---
+/**
+ * Same Sky: take one seat in a real game between two copies of the AI and make the last pick.
+ * Data: public/data/same-sky/skies.json, the first skies in the project's public set, in order (not picked highlights).
+ */
+import { asset } from '../../lib/asset';
+import result from '../../../public/data/same-sky/result.json';
+const names = ['Safest fifth', 'Second', 'Middle', 'Fourth', 'Riskiest fifth'];
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+---
+<section class="sk" id="demo" data-sk data-src={asset('/data/same-sky/skies.json')} aria-labelledby="sk-title">
+  <header>
+    <h2 id="sk-title">Take the AI’s seat</h2>
+    <p>Two players see overlapping parts of one sky, shifted so directions don’t match. They win if both pick the same star. This is a real chat between two copies of my AI. It calls the stars “dots”.</p>
+  </header>
+  <div class="sk-main">
+    <div class="sk-talk">
+      <ol data-sk-chat aria-live="polite"></ol>
+      <p class="sk-ask" data-sk-ask>Your partner picked a star. Which one? Click it.</p>
+    </div>
+    <svg data-sk-svg viewBox="0 0 430 430"></svg>
+    <div class="sk-after">
+      <div data-sk-result aria-live="polite" hidden><p class="sk-ask" data-sk-verdict></p><p data-sk-detail></p></div>
+      <button type="button" data-sk-next>Skip this one</button>
+      <span data-sk-score></span>
+    </div>
+  </div>
+  <figure class="sk-chart">
+    <figcaption><b>Did people fail the boards the AI failed?</b> 737 locked boards, sorted by how often the AI lost. Bars show how many people failed.</figcaption>
+    <ol>
+      {result.fifths.map((v: number, i: number) => (
+        <li><span class="sk-n">{names[i]}</span><span class="sk-bar"><i style={`width:${(v / 0.5) * 100}%`}></i></span><b>{pct(v)}</b></li>
+      ))}
+    </ol>
+  </figure>
+</section>
+
+<script>
+  type Star = { id: number; x: number; y: number; size: number; shade: number };
+  type Sky = { v: number[][][]; won: number; of: number; e: [number, string | number][] };
+  const NS = 'http://www.w3.org/2000/svg', C = 215, R = 208;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (name: string, at: Record<string, string | number>, parent: Element) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in at) n.setAttribute(k, String(at[k]));
+    parent.append(n);
+    return n;
+  };
+  const tone = (v: number) => (v <= 78 ? 'black' : v <= 115 ? 'dark gray' : v <= 153 ? 'medium gray' : 'light gray');
+  const big = (v: number) => (v <= 8 ? 'small' : v <= 10 ? 'medium' : v <= 11 ? 'large' : 'very large');
+
+  document.querySelectorAll<HTMLElement>('[data-sk]').forEach(async (root) => {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(`[data-sk-${s}]`)!;
+    const svg = $<SVGSVGElement>('svg'), chat = $<HTMLElement>('chat'), next = $<HTMLButtonElement>('next');
+    let skies: Sky[];
+    try { skies = await fetch(root.dataset.src!).then((r) => r.json()); }
+    catch { $('ask').textContent = 'Could not load the games.'; return; }
+    let at = -1, you = 0, ai = 0, played = 0, frame = 0, timers: number[] = [];
+
+    function deal() {
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame);
+      at = (at + 1) % skies.length;
+      const sky = skies[at], seat = 1 - sky.e[0][0];
+      const views = sky.v.map((v) => v.map(([id, x, y, size, shade]): Star => ({ id, x, y, size, shade })));
+      const mine = views[seat], theirs = views[1 - seat], ids = new Set(theirs.map((s) => s.id));
+      const shared = new Set(mine.filter((s) => ids.has(s.id)).map((s) => s.id));
+      const a = mine.find((s) => shared.has(s.id))!, b = theirs.find((s) => s.id === a.id)!;
+      const off = { x: a.x - b.x, y: a.y - b.y };
+      const pick = (p: number) => sky.e.find(([who, what]) => who === p && typeof what === 'number')![1] as number;
+
+      svg.replaceChildren();
+      svg.setAttribute('viewBox', '0 0 430 430');
+      svg.setAttribute('role', 'group');
+      svg.setAttribute('aria-label', 'Your view of the sky. Choose the star you think your partner picked.');
+      const clip = `sk-clip-${at}`;
+      el('circle', { cx: C, cy: C, r: R }, el('clipPath', { id: clip }, svg));
+      const back = el('circle', { class: 'sk-plate far', cx: C, cy: C, r: R, visibility: 'hidden' }, svg);
+      el('circle', { class: 'sk-plate', cx: C, cy: C, r: R }, svg);
+      const lens = el('circle', { class: 'sk-plate both', cx: C, cy: C, r: R, visibility: 'hidden' }, el('g', { 'clip-path': `url(#${clip})` }, svg));
+      const far = el('g', { opacity: 0 }, svg), own = el('g', {}, svg), marks = el('g', {}, svg);
+      const dot = (s: Star, parent: Element) => el('circle', { class: shared.has(s.id) ? 'sk-star' : 'sk-star lone', cx: s.x, cy: s.y, r: s.size, fill: `rgb(${s.shade},${s.shade},${s.shade})` }, parent);
+      theirs.filter((s) => !shared.has(s.id)).forEach((s) => dot(s, far));
+      const halo = el('circle', { class: 'sk-halo', r: 0, visibility: 'hidden' }, svg);
+      const aim = (s: Star | null) => {
+        halo.setAttribute('visibility', s && !over ? 'visible' : 'hidden');
+        if (s) { halo.setAttribute('cx', String(s.x)); halo.setAttribute('cy', String(s.y)); halo.setAttribute('r', String(s.size + 9)); }
+        svg.style.cursor = s && !over ? 'pointer' : '';
+      };
+      let over = false;
+      mine.forEach((s) => {
+        const c = dot(s, own) as SVGCircleElement;
+        c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+        c.setAttribute('aria-label', `Pick the ${big(s.size)} ${tone(s.shade)} star, ${s.y < 145 ? 'top' : s.y > 285 ? 'bottom' : 'middle'} ${s.x < 145 ? 'left' : s.x > 285 ? 'right' : 'center'}`);
+        c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(s); } };
+        c.onfocus = () => aim(s); c.onblur = () => aim(null);
+      });
+      const near = (e: MouseEvent) => { // the area around a star counts too, so small ones are easy to tap
+        const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+        const d = (s: Star) => Math.hypot(s.x - p.x, s.y - p.y), s = mine.reduce((m, q) => (d(q) < d(m) ? q : m));
+        return d(s) < 38 ? s : null;
+      };
+      svg.onpointermove = (e) => aim(near(e));
+      svg.onpointerleave = () => aim(null);
+      svg.onclick = (e) => { const s = near(e); if (s) finish(s); };
+      const mark = (id: number, who: string, grow = 0) => {
+        let s = mine.find((q) => q.id === id);
+        if (!s) { const t = theirs.find((q) => q.id === id)!; s = { ...t, x: t.x + off.x, y: t.y + off.y }; }
+        const r = s.size + 11 + grow;
+        el('path', { class: `sk-mark ${who}`, pathLength: 100, d: `M ${s.x - r * 0.6} ${s.y - r * 0.9} A ${r} ${r * 0.93} 0 1 1 ${s.x - r * 0.95} ${s.y - r * 0.3}` }, marks);
+      };
+      const place = (t: number) => {
+        const len = Math.hypot(off.x, off.y) || 1, away = 1 + ((1 - t) * 260) / len, move = `translate(${off.x * away} ${off.y * away})`;
+        for (const n of [back, lens, far]) n.setAttribute('transform', move);
+        far.setAttribute('opacity', String(t)); back.setAttribute('opacity', String(Math.min(1, t * 1.6)));
+        const w = 430 + Math.abs(off.x), h = 430 + Math.abs(off.y), side = Math.max(w, h);
+        const x0 = Math.min(0, off.x) - (side - w) / 2, y0 = Math.min(0, off.y) - (side - h) / 2, now = 430 + (side - 430) * t;
+        svg.setAttribute('viewBox', `${x0 * t} ${y0 * t} ${now} ${now}`);
+      };
+
+      chat.replaceChildren();
+      sky.e.filter(([, what]) => typeof what === 'string').forEach(([who, what], i) => {
+        const show = () => {
+          const li = document.createElement('li'), n = document.createElement('b');
+          if (who === seat) li.className = 'mine';
+          n.textContent = who === seat ? 'Your seat' : 'Partner';
+          li.append(n, what as string); chat.append(li);
+        };
+        if (calm || !i) show(); else timers.push(window.setTimeout(show, i * 420));
+      });
+      ($('result') as HTMLElement).hidden = true;
+      ($('ask') as HTMLElement).hidden = false;
+      next.textContent = 'Skip this one';
+
+      function finish(s: Star) {
+        if (over) return;
+        over = true; aim(null);
+        svg.onclick = svg.onpointermove = null;
+        if (svg.contains(document.activeElement)) (document.activeElement as SVGElement).blur();
+        [...own.children].forEach((c) => ['tabindex', 'role', 'aria-label'].forEach((k) => c.removeAttribute(k)));
+        const theirPick = pick(1 - seat), won = s.id === theirPick, aiWon = pick(seat) === theirPick;
+        played++; you += +won; ai += +aiWon;
+        mark(s.id, 'me');
+        back.setAttribute('visibility', 'visible'); lens.setAttribute('visibility', 'visible');
+        svg.classList.add('lined');
+        const end = () => {
+          mark(theirPick, 'them', won ? 8 : 0);
+          $('verdict').textContent = won ? 'Same star. You win.' : 'Different stars. You lose this one.';
+          $('detail').textContent = `${won ? '' : 'Your partner’s pick is circled in blue. '}The AI in your seat got it ${aiWon ? 'right' : 'wrong'}. AI pairs won this sky ${sky.won} times out of ${sky.of}.`;
+          $('score').textContent = `You ${you} of ${played}. AI ${ai} of ${played}.`;
+          ($('ask') as HTMLElement).hidden = true;
+          ($('result') as HTMLElement).hidden = false;
+          next.textContent = 'Next sky';
+        };
+        if (calm) { place(1); end(); return; }
+        let start = 0;
+        const tick = (now: number) => {
+          start ||= now;
+          const t = Math.min(1, Math.max(0, (now - start) / 750));
+          place(1 - (1 - t) ** 3);
+          if (t < 1) frame = requestAnimationFrame(tick); else end();
+        };
+        frame = requestAnimationFrame(tick);
+      }
+      svg.classList.remove('lined');
+    }
+    next.onclick = deal;
+    deal();
+  });
+</script>
+
+<style>
+  .sk { display: grid; gap: 28px; margin: 0 0 44px; }
+  .sk header { display: grid; gap: 10px; }
+  .sk header p { color: var(--ink-2); max-width: 68ch; margin: 0; }
+  .sk h2 { margin: 0; }
+  .sk-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; gap: 18px 44px; align-items: start; }
+  .sk-main svg { grid-column: 2; grid-row: 1 / span 2; width: 100%; display: block; overflow: visible; }
+  .sk-talk { display: grid; gap: 18px; }
+  .sk-talk ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 210px; }
+  .sk-talk :global(li) { max-width: 88%; align-self: flex-start; padding: 9px 14px 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .sk-talk :global(li.mine) { align-self: flex-end; background: rgba(207, 220, 255, 0.16); }
+  .sk-talk :global(li b) { display: block; font-size: 0.84rem; font-weight: 600; color: var(--ink-2); }
+  .sk-ask { font-size: 1.35rem; font-weight: 600; line-height: 1.2; margin: 0; }
+  .sk-after { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; color: var(--ink-2); }
+  .sk-after > div { flex: 1 1 100%; display: grid; gap: 8px; }
+  .sk-after p { margin: 0; }
+  .sk-after .sk-ask { color: var(--ink); }
+  .sk-after button { font: inherit; font-weight: 600; color: #000; background: var(--ink); border: 0; border-radius: 999px; padding: 11px 22px; min-height: 44px; cursor: pointer; }
+  .sk-after button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .sk :global(.sk-plate) { fill: #dfe3dc; }
+  .sk :global(.sk-plate.far) { fill: #aeb9b8; }
+  .sk :global(.sk-plate.both) { fill: #f4f6f0; }
+  .sk :global(.sk-star) { transition: opacity 0.4s; }
+  .sk :global(.sk-star:focus) { outline: none; }
+  .sk :global(.lined .sk-star.lone) { opacity: 0.3; }
+  .sk :global(.sk-halo) { fill: none; stroke: #1a2024; stroke-width: 2; stroke-dasharray: 4 4; pointer-events: none; }
+  .sk :global(.sk-mark) { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: sk-draw 0.5s ease-out forwards; }
+  .sk :global(.sk-mark.me) { stroke: #cf3f26; }
+  .sk :global(.sk-mark.them) { stroke: #2766ad; }
+  @keyframes sk-draw { to { stroke-dashoffset: 0; } }
+  .sk-chart { margin: 12px 0 0; display: grid; gap: 18px; }
+  .sk-chart figcaption { color: var(--ink-2); max-width: 70ch; }
+  .sk-chart figcaption b { color: var(--ink); }
+  .sk-chart ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .sk-chart li { display: grid; grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 12px; align-items: center; }
+  .sk-chart li b { font-variant-numeric: tabular-nums; }
+  .sk-n { color: var(--ink-2); font-size: 0.95rem; }
+  .sk-bar i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: var(--blue); }
+  @media (max-width: 820px) {
+    .sk-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .sk-main svg { grid-column: auto; grid-row: auto; }
+    .sk-talk ol { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk :global(.sk-mark) { animation: none; stroke-dashoffset: 0; } .sk :global(.sk-star) { transition: none; } }
+</style>
