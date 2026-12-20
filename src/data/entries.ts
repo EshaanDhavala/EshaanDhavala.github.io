@@ -156,7 +156,7 @@ export const entries: Entry[] = [
       'On 737 locked boards, people failed 10% of the fifth the AI found safest and 49% of the fifth it found riskiest',
       'AUC 0.695 (95% 0.651 to 0.736) from the AI alone. Simple facts about the board score 0.682',
       'It missed the bar I set: adding the AI to those facts gained 0.020, and I needed at least 0.03',
-      'Next: a bigger model, with its own set of boards that is still locked',
+      'A 3x bigger model (Qwen3 14B) did slightly better on practice boards but also missed: +0.022',
     ],
     links: [
       { href: 'https://eshaandhavala.github.io/same-sky/', label: 'Play it' },
