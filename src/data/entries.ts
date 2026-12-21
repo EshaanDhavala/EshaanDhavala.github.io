@@ -157,6 +157,7 @@ export const entries: Entry[] = [
       'AUC 0.695 (95% 0.651 to 0.736) from the AI alone. Simple facts about the board score 0.682',
       'It missed the bar I set: adding the AI to those facts gained 0.020, and I needed at least 0.03',
       'A 3x bigger model (Qwen3 14B) did slightly better on practice boards but also missed: +0.022',
+      'Why: with one human game per board, even a perfect predictor had only about +0.045 of room, and a real +0.022 passes my test 1 time in 4',
     ],
     links: [
       { href: 'https://eshaandhavala.github.io/same-sky/', label: 'Play it' },
