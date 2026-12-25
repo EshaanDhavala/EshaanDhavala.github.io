@@ -35,6 +35,15 @@ jobs:
           LASTFM_USER: ${{ secrets.LASTFM_USER }}
           LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DEBUG_SHAPE: ${{ inputs.debug }}
+      # The publish step replaces the whole branch, so bring the saved history over first.
+      # If the branch can't be read, the job stops here and nothing is overwritten.
+      - name: Add today to the history
+        run: |
+          git fetch -q --depth 1 origin live-data
+          if git cat-file -e FETCH_HEAD:history.json 2>/dev/null; then
+            git show FETCH_HEAD:history.json > live/history.json
+          fi
+          node scripts/live-history.mjs
       - name: Publish to the live-data branch
         run: |
           cd live
