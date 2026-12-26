@@ -1,0 +1,34 @@
+{
+ "days": [
+  {
+   "date": "2026-12-25",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  }
+ ]
+}
