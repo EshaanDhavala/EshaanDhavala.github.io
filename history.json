@@ -1,0 +1,124 @@
+{
+ "days": [
+  {
+   "date": "2026-12-25",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "anime": {
+    "entries": 183,
+    "completed": 147,
+    "episodes": 5983,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "anime": {
+    "entries": 183,
+    "completed": 149,
+    "episodes": 5988,
+    "planToWatch": 24
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "anime": {
+    "entries": 184,
+    "completed": 149,
+    "episodes": 5988,
+    "planToWatch": 25
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "anime": {
+    "entries": 184,
+    "completed": 149,
+    "episodes": 5988,
+    "planToWatch": 25
+   },
+   "xbox": {
+    "gamerscore": 34005,
+    "gamesPlayed": 228,
+    "achievements": 1605,
+    "completed": 0
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "anime": {
+    "entries": 184,
+    "completed": 149,
+    "episodes": 5988,
+    "planToWatch": 25
+   },
+   "xbox": {
+    "gamerscore": 34030,
+    "gamesPlayed": 228,
+    "achievements": 1607,
+    "completed": 0
+   }
+  }
+ ]
+}

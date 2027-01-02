@@ -1,0 +1,113 @@
+{
+  "updated": "2027-01-02T06:01:06.174Z",
+  "gamertag": "Thirst 0ps",
+  "gamerscore": 34030,
+  "online": false,
+  "status": "Last seen 1h ago: Xbox App",
+  "gamesPlayed": 228,
+  "achievements": 1607,
+  "completed": 0,
+  "recent": [
+    {
+      "name": "Grand Theft Auto VI",
+      "cover": "https://store-images.s-microsoft.com/image/apps.182.14542422611289128.2df5f2de-8c5b-4180-adca-60031b66133a.ebf16897-415f-430c-8b57-c4cebc0b424d?w=320&h=320&q=80&format=jpg",
+      "earned": 545,
+      "total": 1000,
+      "unlocked": 32,
+      "pct": 54,
+      "lastPlayed": "2027-01-02T01:12:26.064475Z"
+    },
+    {
+      "name": "Call of Duty: Black Ops III",
+      "cover": "https://store-images.s-microsoft.com/image/apps.1775.66777443557046310.abf0f423-a960-4f91-982f-7c0e898cf325.36c531d1-5b4b-42a3-81ad-1c36bfe8cc46?w=320&h=320&q=80&format=jpg",
+      "earned": 110,
+      "total": 1950,
+      "unlocked": 4,
+      "pct": 5,
+      "lastPlayed": "2026-12-27T07:44:24.8438193Z"
+    },
+    {
+      "name": "WWE 2K16",
+      "cover": "https://store-images.s-microsoft.com/image/apps.57420.71902116805881341.8110802a-11ad-4423-bc11-030ee161500b.7b9d8f4e-9b17-4898-a374-a4d422bb70a4?w=320&h=320&q=80&format=jpg",
+      "earned": 165,
+      "total": 1000,
+      "unlocked": 11,
+      "pct": 16,
+      "lastPlayed": "2026-12-27T05:15:03.653347Z"
+    },
+    {
+      "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+      "cover": "https://store-images.s-microsoft.com/image/apps.61775.64948385422045442.fc5518ac-d506-4b26-8e08-6bb267328027.4682e586-9bec-4a74-9314-268846333735?w=320&h=320&q=80&format=jpg",
+      "earned": 200,
+      "total": 1120,
+      "unlocked": 19,
+      "pct": 17,
+      "lastPlayed": "2026-12-27T05:01:02.7890318Z"
+    },
+    {
+      "name": "FIGHT NIGHT CHAMPION",
+      "cover": "https://store-images.s-microsoft.com/image/apps.43877.69068534869269909.2e5bd713-07e4-4ab3-ab98-5c3b344e3c50.bee59007-7def-4791-b9e7-891669c1465d?w=320&h=320&q=80&format=jpg",
+      "earned": 250,
+      "total": 1150,
+      "unlocked": 18,
+      "pct": 21,
+      "lastPlayed": "2026-12-27T04:45:02.882Z"
+    },
+    {
+      "name": "Rocket League",
+      "cover": "https://store-images.s-microsoft.com/image/apps.48259.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.2f9b38b8-cbe1-40a9-ae56-14c332a278c2?w=320&h=320&q=80&format=jpg",
+      "earned": 2030,
+      "total": 2200,
+      "unlocked": 70,
+      "pct": 92,
+      "lastPlayed": "2026-12-15T06:37:56.824039Z"
+    }
+  ],
+  "top": [
+    {
+      "name": "Rocket League",
+      "cover": "https://store-images.s-microsoft.com/image/apps.48259.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.2f9b38b8-cbe1-40a9-ae56-14c332a278c2?w=320&h=320&q=80&format=jpg",
+      "earned": 2030,
+      "total": 2200,
+      "unlocked": 70,
+      "pct": 92,
+      "lastPlayed": "2026-12-15T06:37:56.824039Z"
+    },
+    {
+      "name": "Minecraft",
+      "cover": "https://store-images.s-microsoft.com/image/apps.46509.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.86bf6099-e11f-428b-a60a-1947131b7c26?w=320&h=320&q=80&format=jpg",
+      "earned": 1350,
+      "total": 2990,
+      "unlocked": 63,
+      "pct": 45,
+      "lastPlayed": "2023-01-14T16:37:03.5300166Z"
+    },
+    {
+      "name": "Assassin's Creed Odyssey",
+      "cover": "https://store-images.s-microsoft.com/image/apps.60169.71972716530068101.ccdcadf1-1d2a-49f2-9c37-0b0a27e5a53c.90ee9374-df3a-4c86-8948-858a5adf29b7?w=320&h=320&q=80&format=jpg",
+      "earned": 1015,
+      "total": 1850,
+      "unlocked": 56,
+      "pct": 54,
+      "lastPlayed": "2024-01-18T02:51:03.7959102Z"
+    },
+    {
+      "name": "Destiny",
+      "cover": "https://store-images.s-microsoft.com/image/apps.9427.65506807380982023.0e494b93-8e27-4f0d-aa29-8b32bb48a45b.36af2922-8c20-4ecc-8055-d0fe060dbd32?w=320&h=320&q=80&format=jpg",
+      "earned": 980,
+      "total": 1500,
+      "unlocked": 43,
+      "pct": 65,
+      "lastPlayed": "2017-12-03T17:18:27.0009208Z"
+    },
+    {
+      "name": "UFC 4",
+      "cover": "https://store-images.s-microsoft.com/image/apps.44890.68458959458300043.df539657-64e3-4d17-a12b-abfee3e8f434.52abc444-6fc7-40fc-8f63-9f741151b714?w=320&h=320&q=80&format=jpg",
+      "earned": 895,
+      "total": 1000,
+      "unlocked": 25,
+      "pct": 89,
+      "lastPlayed": "2024-04-16T23:17:38.1097938Z"
+    }
+  ]
+}
